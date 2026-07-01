@@ -1,21 +1,53 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# AI Comic Creator Proguard Rules
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Hilt rules
+-keep class * { @dagger.hilt.android.EntryPoint *; }
+-keep class * { @dagger.hilt.EntryPoints *; }
+-keep class * { @dagger.hilt.InstallIn *; }
+-keep class * { @dagger.hilt.android.lifecycle.HiltViewModel *; }
+-keep class * { @dagger.hilt.android.scopes.ActivityRetainedScoped *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Room rules
+-keep class * extends androidx.room.RoomDatabase {
+    <init>(...);
+}
+-keep class * implements androidx.room.RoomDatabase {
+    <init>(...);
+}
+-keep @androidx.room.Entity class * { *; }
+-keep class * extends androidx.room.RoomOpenHelper
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Retrofit & OkHttp rules
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
+-keepattributes AnnotationDefault
+
+# Keep Retrofit types
+-keep class retrofit2.** { *; }
+-keepattributes Signature
+-keepattributes Exceptions
+
+# OkHttp rules
+-keep class okhttp3.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+
+# Gson rules
+-keepattributes Signature
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep class com.google.gson.** { *; }
+
+# Serialization rules
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepclassmembers class * {
+    @kotlinx.serialization.Serializable *;
+}
+
+# Keep our domain and entity models from being obfuscated, as they are serialized/database tables
+-keep class com.example.domain.model.** { *; }
+-keep class com.example.data.local.** { *; }
+-keep class com.example.data.remote.** { *; }

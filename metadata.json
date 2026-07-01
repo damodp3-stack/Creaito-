@@ -1,5 +1,5 @@
 {
-  "name": "ComicCraft AI",
+  "name": "AI Comic Creator",
   "description": "Professional comic creation platform with AI-assisted generation, cloud sync, and advanced drawing tools.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

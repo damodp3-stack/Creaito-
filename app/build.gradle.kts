@@ -15,8 +15,8 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.comiccraft.vzkpqm"
-    minSdk = 24
+    applicationId = "com.aicomic.creator"
+    minSdk = 26
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
@@ -105,6 +105,12 @@ dependencies {
   implementation(libs.okhttp)
   implementation(libs.retrofit)
   implementation(libs.retrofit.converter.serialization)
+  implementation(libs.retrofit.converter.gson)
+  implementation(libs.gson)
+  implementation(libs.androidx.datastore.preferences)
+  implementation(libs.hilt.android)
+  implementation(libs.hilt.navigation.compose)
+  "ksp"(libs.hilt.compiler)
   "ksp"(libs.androidx.room.compiler)
 
   testImplementation(libs.androidx.compose.ui.test.junit4)
