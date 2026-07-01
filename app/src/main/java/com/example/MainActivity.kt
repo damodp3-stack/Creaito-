@@ -12146,14 +12146,23 @@ object ComicSoundPlayer {
                     buffer[i] = (value * 32767.0 * envelope * 0.7).toInt().toShort()
                 }
 
-                val audioTrack = android.media.AudioTrack(
-                    android.media.AudioManager.STREAM_MUSIC,
-                    sampleRate,
-                    android.media.AudioFormat.CHANNEL_OUT_MONO,
-                    android.media.AudioFormat.ENCODING_PCM_16BIT,
-                    numSamples * 2,
-                    android.media.AudioTrack.MODE_STATIC
-                )
+                val audioTrack = android.media.AudioTrack.Builder()
+                    .setAudioAttributes(
+                        android.media.AudioAttributes.Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        android.media.AudioFormat.Builder()
+                            .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO)
+                            .setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(sampleRate)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(numSamples * 2)
+                    .setTransferMode(android.media.AudioTrack.MODE_STATIC)
+                    .build()
                 audioTrack.write(buffer, 0, numSamples)
                 audioTrack.play()
                 Thread.sleep(durationMs.toLong())
@@ -12180,14 +12189,23 @@ object ComicSoundPlayer {
                     buffer[i] = (value * 32767.0 * envelope * 0.5).toInt().toShort()
                 }
 
-                val audioTrack = android.media.AudioTrack(
-                    android.media.AudioManager.STREAM_MUSIC,
-                    sampleRate,
-                    android.media.AudioFormat.CHANNEL_OUT_MONO,
-                    android.media.AudioFormat.ENCODING_PCM_16BIT,
-                    numSamples * 2,
-                    android.media.AudioTrack.MODE_STATIC
-                )
+                val audioTrack = android.media.AudioTrack.Builder()
+                    .setAudioAttributes(
+                        android.media.AudioAttributes.Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        android.media.AudioFormat.Builder()
+                            .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO)
+                            .setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(sampleRate)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(numSamples * 2)
+                    .setTransferMode(android.media.AudioTrack.MODE_STATIC)
+                    .build()
                 audioTrack.write(buffer, 0, numSamples)
                 audioTrack.play()
                 Thread.sleep(durationMs.toLong())
