@@ -15,7 +15,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aicomic.creator"
+    applicationId = "com.aistudio.comiccreatorpro.vskznx"
     minSdk = 26
     targetSdk = 36
     versionCode = 1
@@ -78,7 +78,7 @@ googleServices {
 // This makes it easy to add them back in the future if needed.
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
-  implementation(platform(libs.firebase.bom))
+  // implementation(platform(libs.firebase.bom))
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material.icons.core)
   implementation(libs.androidx.compose.material.icons.extended)
@@ -91,27 +91,27 @@ dependencies {
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.navigation.compose)
-  implementation(libs.androidx.room.ktx)
-  implementation(libs.androidx.room.runtime)
+  // implementation(libs.androidx.room.ktx)
+  // implementation(libs.androidx.room.runtime)
   implementation(libs.coil.compose)
-  implementation(libs.firebase.ai)
-  implementation(libs.firebase.auth)
-  implementation(libs.firebase.firestore)
-  implementation(libs.firebase.storage)
+  // implementation(libs.firebase.ai)
+  // implementation(libs.firebase.auth)
+  // implementation(libs.firebase.firestore)
+  // implementation(libs.firebase.storage)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.logging.interceptor)
-  implementation(libs.okhttp)
-  implementation(libs.retrofit)
-  implementation(libs.retrofit.converter.serialization)
-  implementation(libs.retrofit.converter.gson)
-  implementation(libs.gson)
-  implementation(libs.androidx.datastore.preferences)
-  implementation(libs.hilt.android)
-  implementation(libs.hilt.navigation.compose)
-  "ksp"(libs.hilt.compiler)
-  "ksp"(libs.androidx.room.compiler)
+  // implementation(libs.logging.interceptor)
+  // implementation(libs.okhttp)
+  // implementation(libs.retrofit)
+  // implementation(libs.retrofit.converter.serialization)
+  // implementation(libs.retrofit.converter.gson)
+  // implementation(libs.gson)
+  // implementation(libs.androidx.datastore.preferences)
+  // implementation(libs.hilt.android)
+  // implementation(libs.hilt.navigation.compose)
+  // "ksp"(libs.hilt.compiler)
+  // "ksp"(libs.androidx.room.compiler)
 
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)

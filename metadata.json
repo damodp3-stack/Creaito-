@@ -1,5 +1,5 @@
 {
-  "name": "AI Comic Creator",
+  "name": "AI Comic Creator Pro",
   "description": "Professional comic creation platform with AI-assisted generation, cloud sync, and advanced drawing tools.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
